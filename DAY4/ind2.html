@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+    <input type="text" id="input1"/><br><br>
+    <input type="text" id="input2"/><br><br>
+
+    <button onclick="add(event)">Add</button>
+    <button onclick="subtract(event)">Subtract</button>
+    <button onclick="multiply(event)">Multiply</button>
+    <button onclick="divide(event)">Divide</button>
+
+    <h2>Output: <span id="output">0</span></h2>
+
+<script>
+    const a = document.getElementById("input1");
+    const b = document.getElementById("input2");
+    const output = document.getElementById("output");
+
+    function add(e){
+        e.preventDefault();
+        let sum = Number(a.value) + Number(b.value);
+        output.innerText = sum;
+    }
+
+    function subtract(e){
+        e.preventDefault();
+        let diff = Number(a.value) - Number(b.value);
+        output.innerText = diff;
+    }
+
+    function multiply(e){
+        e.preventDefault();
+        let prod = Number(a.value) * Number(b.value);
+        output.innerText = prod;
+    }
+
+    function divide(e){
+        e.preventDefault();
+        if (Number(b.value) === 0) {
+            output.innerText = "Error: Divide by 0";
+        } else {
+            let div = Number(a.value) / Number(b.value);
+            output.innerText = div;
+        }
+    }
+</script>
+</body>
+</html>

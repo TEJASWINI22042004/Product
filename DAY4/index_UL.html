@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Converter</title>
+</head>
+<body>
+    <input type="text" id="input1"/><br>
+    <input type="text" id="input2"/><br>
+
+    <button onclick="toUpper(event)">UPPERCASE</button>
+    <div>output: <span id="output">...</span></div><br>
+
+    <button onclick="toLower(event)">lowercase</button>
+    <div>output: <span id="output"></span></div><br>
+
+<script>
+    const a = document.getElementById("input1");
+    const b = document.getElementById("input2");
+
+    function toUpper(e){
+        e.preventDefault();
+        let result = a.value.toUpperCase() + "  "+ b.value.toUpperCase();
+        document.getElementById("output").innerText = result;
+    }
+
+    function toLower(e){
+        e.preventDefault();
+        let result = a.value.toLowerCase() + "  " +b.value.toLowerCase();
+        document.getElementById("output").innerText = result;
+    }
+    document.getElementById("output").style.color = "blue";
+    document.getElementById("output").style.fontSize = "20px";
+    document.getElementById("output").style.fontWeight = "bold";
+    document.getElementById("output").style.fontFamily = "Arial";
+    document.getElementById("input1").style.color = "green";
+    document.getElementById("input2").style.color = "green";
+</script>
+</body>
+</html>
